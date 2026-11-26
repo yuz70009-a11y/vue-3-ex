@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHAPTER7 復習課題1</title>
+</head>
+<body>
+  <div id="app">
+    <ul>
+      <li v-for="item in myData" :key="item">{{ item }}</li>
+    </ul>
+    <button @click="evenData">偶数</button>
+  </div>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="./script/ex1_script.js"></script>
+</body>
+</html>

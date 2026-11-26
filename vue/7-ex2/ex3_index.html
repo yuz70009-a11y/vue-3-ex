@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHAPTER7 復習課題3</title>
+</head>
+<body>
+  <div id="app">
+    <ul>
+      <li v-for="(item, index) in myArray" :key="index">{{ item }}</li>
+    </ul>
+    <button @click="addLast">末尾に追加</button>
+    <button @click="addObj(3)">4つ目に追加</button>
+    <button @click="changeObj(0)">1つ目を変更</button>
+    <button @click="deleteObj(1)">2つ目を削除</button>
+  </div>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="./script/ex3_script.js"></script>
+</body>
+</html>
