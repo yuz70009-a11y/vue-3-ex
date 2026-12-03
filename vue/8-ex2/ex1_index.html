@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHAPTER8 SECTION 03 課題1</title>
+</head>
+<body>
+  <div id="app">
+    <h2>教科一覧</h2>
+    <my-subject
+      v-for="(subject, index) in subjects"
+      :key="index"
+      v-bind:subject-name="subject"
+      v-bind:subject-index="index"
+    ></my-subject>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+  <script src="./script/ex1_script.js"></script>
+</body>
+</html>
