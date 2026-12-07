@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todoアプリ | CHAPTER 6・7</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/vue.global.prod.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main id="app" class="todo-app" v-cloak>
+    <!-- ① タイトル -->
+    <header class="app-header">
+      <p class="chapter">CHAPTER 6 / 7</p>
+      <h1>Todoアプリ</h1>
+      <p class="description">今日のやることを、ひとつずつ。</p>
+    </header>
+
+    <!-- ② todos 配列からリストを表示 -->
+    <section class="list-area" aria-label="Todoリスト">
+      <p v-if="todos.length === 0" class="empty-message">
+        まだTodoはありません。下の入力欄から追加しましょう。
+      </p>
+      <ul class="todo-list">
+        <li v-for="todo in todos" :key="todo.id" class="todo-item">
+          <input
+            type="checkbox"
+            v-model="todo.isDone"
+            :aria-label="todo.text + '：完了チェック'"
+          >
+          <span class="todo-text" :class="{ 'done-todo': todo.isDone }">{{ todo.text }}</span>
+          <button
+            type="button"
+            class="delete-button"
+            :aria-label="todo.text + '：DELETE'"
+            @click="deleteTodo(todo.id)"
+          >DELETE</button>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ③ 入力テキストエリア -->
+    <section class="input-area" aria-label="Todoを追加">
+      <label for="todo-input" class="input-label">新しいTodo</label>
+      <div class="input-row">
+        <input
+          id="todo-input"
+          class="todo-input"
+          type="text"
+          v-model="text"
+          placeholder="please input todo"
+          autocomplete="off"
+          @keydown.enter="!$event.isComposing && addTodo()"
+        >
+        <button type="button" class="add-button" @click="addTodo">ADD TODO</button>
+      </div>
+      <p class="input-hint">チェックで完了、DELETEで削除できます。</p>
+    </section>
+  </main>
+</body>
+</html>

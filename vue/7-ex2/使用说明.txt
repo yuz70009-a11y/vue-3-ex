@@ -1,0 +1,26 @@
+CHAPTER 6・7 復習課題：Vue ToDo 应用
+
+打开方式：双击 index.html，用浏览器打开即可。
+Vue 3.5.47 的浏览器运行库已保存在 vendor 文件夹，不需要联网，也不需要 npm install。
+本机 XAMPP 的 Apache 运行时，也可访问 http://127.0.0.1/codex-chapter67-preview/ 预览副本。
+主要代码保存在 C:\2026\js\7-ex2；修改后请以该目录的文件为准。
+
+操作：
+1. 在输入框输入待办事项，点击 ADD TODO（也支持回车）。
+2. 添加后输入框自动清空。
+3. 勾选复选框，文字变成灰色并出现删除线；取消勾选可恢复。
+4. 点击对应的 DELETE，删除该条待办。
+5. 空输入和纯空格不会生成空白待办。
+
+文件：
+index.html：题目要求的标题、列表、输入区；使用 v-for、v-model、类绑定和点击事件。
+script.js：todos、text；addTodo、deleteTodo、resetText 三个方法。
+style.css：参考 S 课题的绿色/黄色简洁样式，包含题目指定的 .done-todo。
+vendor/vue.global.prod.js：Vue 运行库，MIT 许可证见同目录 LICENSE-Vue.txt。
+
+数据与 PDF 初始画面一致，开始时列表为空；刷新页面后会重置。
+输入内容作为文本显示，不作为 HTML 执行。
+14项实际浏览器检查全部通过，详见“验证结果.txt”及 screenshots 目录。
+
+PDF 第1页另有上传到学校指定主机并提交链接的要求；本次完成的是本地代码和运行验证。
+如需上传，需要保留整个 7-ex2 文件夹的结构，尤其是 vendor 文件夹。
