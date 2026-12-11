@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <h2 class="title">JSON形式のデータを読み込んで、コンポーネントで並べる</h2>
+        <div id="app">
+            <p><button @click="loadData" class="button is-primary">データ読込</button></p>
+            <div v-for="item in dataArray" v-bind:key="item.id" class="card">
+                <my-data v-bind:data="item"></my-data>
+            </div>
+            <div v-if="errorFlag">一覧が取得できませんでした</div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.11/dist/vue.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.19.2/axios.min.js"></script>
+    <script src="./script/script.js"></script>
+</body>
+</html>

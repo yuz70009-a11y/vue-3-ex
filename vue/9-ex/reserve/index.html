@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>レストラン予約フォーム</title>
+</head>
+<body>
+  <div id="app">
+    <h2>レストラン予約フォーム</h2>
+
+    <!-- 氏名入力 -->
+    <div class="field">
+      <label>氏名：</label>
+      <input type="text" v-model="userName" placeholder="お名前を入力してください">
+    </div>
+
+    <!-- レストラン選択 -->
+    <div class="field">
+      <label>レストランを選択してください：</label><br>
+      <div v-for="(shop, index) in restaurants" :key="index">
+        <label>
+          <input 
+            type="radio" 
+            v-model="selectedRestaurant"
+            :value="shop"
+          >
+          {{ shop }}
+        </label>
+      </div>
+    </div>
+
+    <!-- 予約日 -->
+    <div class="field">
+      <label>予約日：</label>
+      <input type="date" v-model="selectedDate">
+    </div>
+
+    <hr>
+
+    <!-- 予約ボタン -->
+    <button @click="reserve" :disabled="!isFormValid">
+      予約する
+    </button>
+
+    <!-- 子コンポーネントへ結果を渡す -->
+    <reservation-result
+      :name="userName"
+      :restaurant="selectedRestaurant"
+      :date="selectedDate"
+      :is-submitted="isSubmitted"
+    >
+    </reservation-result>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.7.11/dist/vue.js"></script>
+  <script src="./script/script.js"></script>
+</body>
+</html>

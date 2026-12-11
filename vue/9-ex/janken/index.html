@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/style.css">
+    <title>9-ex janken</title>
+</head>
+<body>
+    <div id="app">
+        <p>じゃんけん！</p>
+        <div class="img-area">
+          <div v-if="pon">
+            <img v-if="this.bot === 0" src="./img/rock.png">
+            <img v-if="this.bot === 1" src="./img/scissors.png">
+            <img v-if="this.bot === 2" src="./img/paper.png">
+          </div>
+          <div v-else>
+            <img class="animation rock" src="./img/rock.png">
+            <img class="animation scissors" src="./img/scissors.png">
+            <img class="animation paper" src="./img/paper.png">
+          </div>
+        </div>
+        <div>
+          <button
+            v-for="item in shapes" :key="item.key"
+            @click="select(item.key)">
+            {{ item.label }}
+          </button>
+        </div>
+        <button  @click="retry">もう一度！</button>
+        <div>
+          この勝負…<br /><span class="text">{{ resultText }}</span>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+    <script src="./script/script.js"></script>      
+</body>
+</html>
